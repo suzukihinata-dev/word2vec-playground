@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>word2vec playground</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>word2vec playground</h1>
+  <p class="subtitle">日本語word2vec(chiVe)で遊べるWebアプリ <span id="stats"></span></p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="similar">類似語検索</button>
+  <button class="tab-btn" data-tab="analogy">アナロジー演算</button>
+  <button class="tab-btn" data-tab="similarity">類似度比較</button>
+  <button class="tab-btn" data-tab="scatter">2次元可視化</button>
+</nav>
+
+<main>
+  <section id="tab-similar" class="tab-panel active">
+    <h2>類似語検索</h2>
+    <p class="desc">単語を入力すると、意味的に近い単語を上位から表示します。</p>
+    <div class="row">
+      <div class="autocomplete-wrap">
+        <input type="text" id="similar-word" placeholder="例: 猫" autocomplete="off">
+        <div class="suggestions" id="similar-suggestions"></div>
+      </div>
+      <button id="similar-btn">検索</button>
+    </div>
+    <div id="similar-result" class="result-list"></div>
+  </section>
+
+  <section id="tab-analogy" class="tab-panel">
+    <h2>アナロジー演算 (A - B + C = ?)</h2>
+    <p class="desc">例: 「王様」-「男」+「女」=「女王」のような関係を計算します。</p>
+    <div class="row analogy-row">
+      <div class="autocomplete-wrap"><input type="text" id="analogy-a" placeholder="A (例: 王様)" autocomplete="off"><div class="suggestions" id="analogy-a-suggestions"></div></div>
+      <span class="op">-</span>
+      <div class="autocomplete-wrap"><input type="text" id="analogy-b" placeholder="B (例: 男)" autocomplete="off"><div class="suggestions" id="analogy-b-suggestions"></div></div>
+      <span class="op">+</span>
+      <div class="autocomplete-wrap"><input type="text" id="analogy-c" placeholder="C (例: 女)" autocomplete="off"><div class="suggestions" id="analogy-c-suggestions"></div></div>
+      <span class="op">=</span>
+      <button id="analogy-btn">計算</button>
+    </div>
+    <div id="analogy-result" class="result-list"></div>
+  </section>
+
+  <section id="tab-similarity" class="tab-panel">
+    <h2>類似度比較</h2>
+    <p class="desc">2つの単語のコサイン類似度(-1〜1)を計算します。</p>
+    <div class="row">
+      <div class="autocomplete-wrap"><input type="text" id="sim-word1" placeholder="単語1 (例: 犬)" autocomplete="off"><div class="suggestions" id="sim-word1-suggestions"></div></div>
+      <span class="op">vs</span>
+      <div class="autocomplete-wrap"><input type="text" id="sim-word2" placeholder="単語2 (例: 猫)" autocomplete="off"><div class="suggestions" id="sim-word2-suggestions"></div></div>
+      <button id="sim-btn">比較</button>
+    </div>
+    <div id="sim-result" class="result-box"></div>
+  </section>
+
+  <section id="tab-scatter" class="tab-panel">
+    <h2>2次元可視化 (PCA)</h2>
+    <p class="desc">単語をカンマ区切りで複数入力すると、ベクトルをPCAで2次元に圧縮して散布図に表示します(3語以上)。</p>
+    <div class="row">
+      <input type="text" id="scatter-words" placeholder="例: 犬,猫,鳥,魚,自動車,電車,飛行機,日本,東京,大阪">
+      <button id="scatter-btn">描画</button>
+      <button id="scatter-preset-btn" class="secondary">サンプル語を使う</button>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="scatter-chart"></canvas>
+    </div>
+    <div id="scatter-invalid" class="hint"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "word2vec-playground",
+  "version": "1.0.0",
+  "description": "日本語word2vec(chiVe)で遊べるWebアプリ",
+  "type": "module",
+  "scripts": {
+    "download-model": "bash scripts/download-model.sh",
+    "build-cache": "node scripts/build-cache.js",
+    "start": "node src/server.js",
+    "setup": "npm run download-model && npm run build-cache"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ml-pca": "^4.1.1"
+  }
+}
